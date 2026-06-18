@@ -7,9 +7,26 @@ This repository includes a PowerShell helper script to start the full Warehouse 
 ### Prerequisites
 
 - Windows PowerShell or PowerShell Core
-- .NET SDK installed
-- Node.js and npm installed
+- .NET SDK 10.0 installed (`net10.0` target framework)
+- Node.js 20.x or later installed
+- npm 11.x installed (project uses `npm@11.13.0`)
+- Angular CLI 22.x installed (`@angular/cli` version `22.0.1`)
 - SQL Server LocalDB available
+
+### Install prerequisites automatically
+
+If you do not have the required tools installed, you can use the included installer script from the repository root:
+
+```powershell
+./package-install.ps1
+```
+
+This script installs:
+- .NET 10 SDK
+- Node.js LTS
+- `sqlcmd`
+
+It also verifies installed versions for `.NET`, `Node`, `npm`, and `sqlcmd`, and checks for LocalDB.
 
 ### Start the app
 
