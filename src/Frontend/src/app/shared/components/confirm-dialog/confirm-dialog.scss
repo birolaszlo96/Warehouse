@@ -1,0 +1,11 @@
+.info-items {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 6px;
+}
+
+mat-chip-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}

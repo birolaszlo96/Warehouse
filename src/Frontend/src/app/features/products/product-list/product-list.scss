@@ -1,0 +1,21 @@
+.product-list {
+  position: relative;
+  padding: 5px;
+
+  &.loading {
+    table, mat-paginator, .product-actions {
+      opacity: 0.2;
+      pointer-events: none;
+    }
+    mat-progress-spinner {
+      position: absolute;
+      top: calc(50% - 50px);
+      left: calc(50% - 50px);
+    }
+  }
+
+  .product-actions {
+    display: flex;
+    justify-content: flex-end;
+  }
+}

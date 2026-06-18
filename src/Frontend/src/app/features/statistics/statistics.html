@@ -1,0 +1,50 @@
+<section class="statistics">
+    <h1>Warehouse Statistics</h1>
+    @let stats = stats$ | async;
+    @if(stats) {
+        <div class="stats-container">
+            <div class="stats-row">
+                <mat-card>
+                    <mat-card-title>Total weight of Warehouse</mat-card-title>
+                    <mat-card-content class="stat-value">
+                        {{ stats.weightSum }} kg
+                    </mat-card-content>
+                </mat-card>
+                <mat-card>
+                    <mat-card-title>Total price of Warehouse</mat-card-title>
+                    <mat-card-content class="stat-value">
+                        {{ stats.priceSum }} Ft
+                    </mat-card-content>
+                </mat-card>
+            </div>
+            <div class="stats-row">
+
+                <mat-card>
+                    <mat-card-title>Product with most items in Warehouse</mat-card-title>
+                    <mat-card-content>
+                        <p class="stat-value"> {{ stats.productsWithMaxQuantity[0].quantity }} items</p>
+                        
+                        <mat-chip-set>
+                            @for(product of stats.productsWithMaxQuantity; track product.id){
+                                <mat-chip>{{ product.name }}</mat-chip>
+                            }
+                        </mat-chip-set>
+                    </mat-card-content>
+                </mat-card>
+                <mat-card>
+                    <mat-card-title>Heaviest Product</mat-card-title>
+                    <mat-card-content>
+                        <p class="stat-value"> {{ stats.heaviestProducts[0].weight }} kg</p>
+                        <mat-chip-set>
+                            @for(product of stats.heaviestProducts; track product.id){
+                                <mat-chip>{{ product.name }}</mat-chip>
+                            }
+                        </mat-chip-set>
+                    </mat-card-content>
+                </mat-card>
+            </div>
+        </div>
+    } @else {
+        <mat-progress-spinner mode="indeterminate"></mat-progress-spinner>
+    }
+</section>

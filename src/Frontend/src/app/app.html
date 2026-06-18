@@ -1,0 +1,14 @@
+<header class="app-header">
+  <button mat-button class="app-title" routerLink="/home">
+    <img src="logo.png" alt="Warehouse" class="app-logo" />
+    Warehouse
+  </button>
+  <nav class="app-nav">
+    <button mat-button routerLink="/products" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Products</button>
+    <button mat-button routerLink="/home" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Statistics</button>
+  </nav>
+</header>
+
+<main class="app-main">
+  <router-outlet />
+</main>

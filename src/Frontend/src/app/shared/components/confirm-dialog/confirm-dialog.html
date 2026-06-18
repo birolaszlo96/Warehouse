@@ -1,0 +1,21 @@
+<h2 mat-dialog-title>{{ data.title }}</h2>
+<div mat-dialog-content>
+  <p>{{ data.message }}</p>
+
+  <div *ngIf="data.infoItems?.length > 0" class="info-items">
+    <mat-chip-list>
+      <mat-chip *ngFor="let info of data.infoItems" class="info-chip">
+        {{ info }}
+      </mat-chip>
+    </mat-chip-list>
+  </div>
+</div>
+
+<div mat-dialog-actions align="end">
+  <button mat-button type="button" (click)="cancel()">
+    {{ data.cancelText || 'Cancel' }}
+  </button>
+  <button mat-flat-button color="primary" type="button" (click)="confirm()">
+    {{ data.confirmText || 'Confirm' }}
+  </button>
+</div>

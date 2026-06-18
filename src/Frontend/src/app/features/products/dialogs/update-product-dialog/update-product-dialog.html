@@ -1,0 +1,38 @@
+<div class="update-product-dialog">
+  <h2 mat-dialog-title>Update product</h2>
+  <form mat-dialog-content [formGroup]="form" (ngSubmit)="submit()" class="update-product-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Identifier</mat-label>
+      <input matInput [formControl]="formControls.productId" />
+    </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>Name</mat-label>
+      <input matInput [formControl]="formControls.name" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Unit price (Ft)</mat-label>
+      <input matInput type="number" min="0" [formControl]="formControls.unitPrice" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <input matInput [formControl]="formControls.description" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Weight (kg)</mat-label>
+      <input matInput type="number" min="0" [formControl]="formControls.weight" />
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Quantity</mat-label>
+      <input matInput type="number" min="0" [formControl]="formControls.quantity" />
+    </mat-form-field>
+
+    <div mat-dialog-actions align="end">
+      <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || loading">Update</button>
+      <button mat-button type="button" (click)="cancel()">Cancel</button>
+    </div>
+  </form>
+</div>

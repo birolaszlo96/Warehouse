@@ -1,0 +1,35 @@
+version: "3.9"
+
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql
+    environment:
+      - ACCEPT_EULA=Y
+      - SA_PASSWORD=Password123
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./docker/mssql/data:/var/opt/mssql/data
+    networks:
+      - backend
+
+  api:
+    build:
+      context: .
+      dockerfile: src/Api/Dockerfile
+    container_name: api
+    depends_on:
+      - mssql
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_URLS=http://+:80
+      - ConnectionStrings__DefaultConnection=Server=mssql;Database=WarehouseDb;User=sa;Password=Password123;TrustServerCertificate=True;
+    ports:
+      - "5000:80"
+    networks:
+      - backend
+
+networks:
+  backend:
+    driver: bridge
